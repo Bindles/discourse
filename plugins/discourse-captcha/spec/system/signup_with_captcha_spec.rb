@@ -84,16 +84,6 @@ RSpec.describe "Signup with captcha" do
       expect(captcha).to have_recaptcha_widget
       expect(captcha).to have_no_hcaptcha_container
     end
-
-    it "loads the reCaptcha iframe" do
-      signup_page.open
-      expect(captcha).to have_recaptcha_widget
-    end
-
-    it "does not display hCaptcha container" do
-      signup_page.open
-      expect(captcha).to have_no_hcaptcha_container
-    end
   end
 
   context "when captcha provider is none" do

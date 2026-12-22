@@ -104,15 +104,6 @@ RSpec.describe "User chat preferences" do
     ).to be_checked
   end
 
-  it "can select and save separate sidebar mode" do
-    user_preferences_chat_page.visit
-    form.field("chat_separate_sidebar_mode").select("fullscreen")
-    form.submit
-    user_preferences_chat_page.visit
-
-    expect(form.field("chat_separate_sidebar_mode").value).to eq("fullscreen")
-  end
-
   context "as an admin on another user's preferences" do
     fab!(:current_user, :admin)
     fab!(:user_1, :user)

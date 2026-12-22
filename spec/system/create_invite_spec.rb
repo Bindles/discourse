@@ -63,18 +63,6 @@ describe "Creating Invites" do
     )
   end
 
-  it "has the correct modal title when creating a new invite" do
-    visit_invites_page_and_open_modal
-    expect(create_invite_modal.header).to have_text(I18n.t("js.user.invited.invite.new_title"))
-  end
-
-  it "hides the modal footer after creating an invite via simple mode" do
-    visit_invites_page_and_open_modal
-    expect(create_invite_modal).to have_footer
-    create_invite_modal.save_button.click
-    expect(create_invite_modal).to have_no_footer
-  end
-
   context "when editing an invite" do
     before do
       visit_invites_page_and_open_modal

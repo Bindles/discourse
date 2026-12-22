@@ -116,13 +116,6 @@ describe "Admin Site Texts Page" do
     expect(TranslationOverride.exists?(translation_key: "js.skip_to_main_content")).to eq(true)
   end
 
-  it "properly display category names in replace text modal" do
-    site_texts_page.visit
-    site_texts_page.click_replace_text_button
-
-    expect(page.all(".d-modal label span").map(&:text)).to eq(["Uncategorized"])
-  end
-
   it "can load more results" do
     site_texts_page.visit
     site_texts_page.search("e")

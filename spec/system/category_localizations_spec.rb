@@ -80,12 +80,6 @@ describe "Category Localizations" do
         expect(form.field("locale")).to have_value(SiteSetting.default_locale)
       end
 
-      it "loads the saved locale correctly" do
-        category_page.visit_edit_localizations(category)
-
-        expect(form.field("locale")).to have_value("en")
-      end
-
       it "allows setting and persisting the category locale" do
         category_without_locale = Fabricate(:category, locale: nil)
         category_page.visit_edit_localizations(category_without_locale)

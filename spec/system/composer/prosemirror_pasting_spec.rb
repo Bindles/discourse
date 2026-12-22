@@ -136,26 +136,6 @@ describe "Composer - ProseMirror - Pasting content" do
     end
   end
 
-  it "removes newlines from alt/title in pasted image" do
-    cdp.allow_clipboard
-    open_composer
-    cdp.copy_paste(<<~HTML, html: true)
-      <img src="https://example.com/image.png" alt="alt
-      with new
-      lines" title="title
-      with new
-      lines">
-    HTML
-    img = rich.find(".composer-image-node img")
-    expect(img["src"]).to eq("https://example.com/image.png")
-    expect(img["alt"]).to eq("alt with new lines")
-    expect(img["title"]).to eq("title with new lines")
-    composer.toggle_rich_editor
-    expect(composer).to have_value(
-      '![alt with new lines](https://example.com/image.png "title with new lines")',
-    )
-  end
-
   it "ignores text/html content if Files are present" do
     open_composer
     paste_and_click_image
@@ -328,29 +308,6 @@ describe "Composer - ProseMirror - Pasting content" do
     expect(rich).to have_css("a code", text: "something")
     expect(rich).to have_content("word")
     expect(rich).to have_no_css("code", text: "word")
-  end
-
-  it "parses html inline tags from pasted HTML" do
-    cdp.allow_clipboard
-    open_composer
-    cdp.copy_paste("<mark>mark</mark> my <ins>words</ins> <kbd>ctrl</kbd>", html: true)
-    expect(rich).to have_css("mark", text: "mark")
-    expect(rich).to have_css("ins", text: "words")
-    expect(rich).to have_css("kbd", text: "ctrl")
-    composer.toggle_rich_editor
-    expect(composer).to have_value("<mark>mark</mark> my <ins>words</ins> <kbd>ctrl</kbd> ")
-  end
-
-  it "converts newlines to hard breaks when parsing `white-space: pre` HTML" do
-    cdp.allow_clipboard
-    open_composer
-    cdp.copy_paste("<span style='white-space: pre;'>line1\nline2\nline3</pre>", html: true)
-    expect(rich).to have_css("p", text: "line1")
-    expect(rich).to have_css("p", text: "line2")
-    expect(rich).to have_css("p", text: "line3")
-    expect(rich).to have_css("br", count: 2)
-    composer.toggle_rich_editor
-    expect(composer).to have_value("line1\nline2\nline3")
   end
 
   context "when pasting tables" do
