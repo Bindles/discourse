@@ -27,7 +27,7 @@ describe "DFilterControls" do
       expect(page).to have_css(".d-filter-controls")
       expect(page).to have_css(".admin-plugins-list__row", count: 2)
 
-      filter_controls.type_in_search("poll")
+      filter_controls.type_in_search("csp")
       expect(page).to have_css(".admin-plugins-list__row", count: 1)
 
       filter_controls.clear_search
@@ -74,7 +74,7 @@ describe "DFilterControls" do
       expect(page).to have_css(".d-filter-controls")
 
       expect(filter_controls).to have_no_reset_button
-      filter_controls.type_in_search("poll")
+      filter_controls.type_in_search("csp")
       expect(page).to have_css(".admin-plugins-list__row", count: 1)
       expect(filter_controls).to have_reset_button
 

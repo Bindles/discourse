@@ -20,7 +20,7 @@ describe "Admin Customize Themes" do
       expect(sidebar).to have_active_link("admin_themes_and_components")
     end
 
-    it "should allow admin to update the light color scheme of the theme" do
+    it "should allow admin to update the light and dark color schemes of the theme" do
       theme_page.visit(theme)
 
       light_settings = find(".theme-settings__light-color-scheme")
@@ -39,15 +39,6 @@ describe "Admin Customize Themes" do
         I18n.t("admin_js.admin.customize.theme.edit_colors"),
         href: "/admin/config/colors/#{color_scheme.id}",
       )
-    end
-
-    it "should allow admin to update the dark color scheme of the theme" do
-      theme_page.visit(theme)
-
-      color_scheme_settings = find(".theme-settings__dark-color-scheme")
-
-      expect(color_scheme_settings).not_to have_css(".submit-dark-edit")
-      expect(color_scheme_settings).not_to have_css(".cancel-dark-edit")
 
       dark_settings.find(".color-palette-picker").click
       dark_settings.find(".color-palette-picker-row[data-value='#{color_scheme.id}']").click

@@ -25,12 +25,13 @@ describe "Creating Invites" do
     sign_in(user)
   end
 
-  before do
+  def visit_invites_page_and_open_modal
     user_invited_pending_page.visit(user)
     open_invite_modal
   end
 
   it "is possible to create an invite link without toggling the advanced options" do
+    visit_invites_page_and_open_modal
     cdp.allow_clipboard
 
     expect(create_invite_modal.header).to have_text(I18n.t("js.user.invited.invite.new_title"))
@@ -63,10 +64,12 @@ describe "Creating Invites" do
   end
 
   it "has the correct modal title when creating a new invite" do
+    visit_invites_page_and_open_modal
     expect(create_invite_modal.header).to have_text(I18n.t("js.user.invited.invite.new_title"))
   end
 
   it "hides the modal footer after creating an invite via simple mode" do
+    visit_invites_page_and_open_modal
     expect(create_invite_modal).to have_footer
     create_invite_modal.save_button.click
     expect(create_invite_modal).to have_no_footer
@@ -74,6 +77,7 @@ describe "Creating Invites" do
 
   context "when editing an invite" do
     before do
+      visit_invites_page_and_open_modal
       create_invite_modal.save_button.click
       create_invite_modal.close
 
@@ -90,7 +94,13 @@ describe "Creating Invites" do
   end
 
   context "with the advanced options" do
-    before { display_advanced_options }
+    fab!(:another_group, :group)
+
+    before do
+      user.update!(admin: true)
+      visit_invites_page_and_open_modal
+      display_advanced_options
+    end
 
     it "is possible to populate all the fields" do
       create_invite_modal.form.field("description").fill_in("welcome")

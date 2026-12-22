@@ -13,6 +13,10 @@ RSpec.describe UserBookmarkList do
   let(:user_bookmark) { Fabricate(:bookmark, user: user, bookmarkable: Fabricate(:user)) }
 
   it "returns all types of bookmarks" do
+    Fabricate(:topic_user, user: user, topic: post_bookmark.bookmarkable.topic)
+    Fabricate(:topic_user, user: user, topic: topic_bookmark.bookmarkable)
+    user_bookmark
+
     list.load
 
     expect(list.bookmarks.map(&:id)).to match_array(

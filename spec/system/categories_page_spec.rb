@@ -4,6 +4,7 @@ RSpec.describe "Categories Page" do
   fab!(:admin)
   fab!(:category)
   fab!(:subcategory) { Fabricate(:category, parent_category: category) }
+  fab!(:topics) { Fabricate.times(3, :topic_with_op, category: subcategory) }
   let(:category_page) { PageObjects::Pages::Category.new }
   before { CategoryFeaturedTopic.feature_topics }
 

@@ -110,7 +110,7 @@ interface DAsyncContentSignature<T> {
 export default class DAsyncContent<T> extends Component<
   DAsyncContentSignature<T>
 > {
-  #debounce: boolean | number | undefined = false;
+  #debounce: false | number | undefined = false;
   #abortController: AbortController | null = null;
 
   // The value from the most recent resolution, kept so we can keep rendering it
@@ -201,7 +201,8 @@ export default class DAsyncContent<T> extends Component<
     if (this.#isPromise(asyncData)) {
       value = asyncData;
     } else if (typeof asyncData === "function") {
-      value = this.#debounce
+      const delay = this.#debounce;
+      value = delay
         ? new Promise<T>((resolve, reject) => {
             discourseDebounce(
               this,
@@ -211,7 +212,7 @@ export default class DAsyncContent<T> extends Component<
               signal,
               resolve,
               reject,
-              this.#debounce
+              delay
             );
           })
         : this.#resolveAsyncData(asyncData, context, signal);

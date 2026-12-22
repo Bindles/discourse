@@ -32,7 +32,7 @@ describe "Assign | Bulk Assign" do
       expect(topic_list_header).to have_bulk_select_modal
 
       # Assign User
-      assign_modal.search_for_assignee(staff_user)
+      assign_modal.assignee = staff_user
 
       # Click Confirm
       topic_list_header.click_bulk_topics_confirm

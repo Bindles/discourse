@@ -27,7 +27,7 @@ describe "Assign | Assigning topics" do
       visit "/t/#{topic.id}"
 
       topic_page.click_assign_topic
-      assign_modal.select_suggested_assignee(admin2)
+      assign_modal.assignee = admin2
       assign_modal.confirm
 
       expect(assign_modal).to be_closed
@@ -45,7 +45,7 @@ describe "Assign | Assigning topics" do
       visit "/t/#{topic.id}"
 
       topic_page.click_assign_topic
-      assign_modal.search_for_assignee(searchable_admin)
+      assign_modal.assignee = searchable_admin
 
       find("body").send_keys(:tab)
       find("body").send_keys(:control, :enter)
@@ -76,7 +76,7 @@ describe "Assign | Assigning topics" do
         visit "/t/#{topic.id}"
 
         topic_page.click_assign_topic
-        assign_modal.select_suggested_assignee(admin2)
+        assign_modal.assignee = admin2
         assign_modal.confirm
         expect(find("#topic .assigned-to")).to have_content(admin2.name)
       end
@@ -86,7 +86,7 @@ describe "Assign | Assigning topics" do
         admin2.update!(name: nil)
 
         topic_page.click_assign_topic
-        assign_modal.select_suggested_assignee(admin2)
+        assign_modal.assignee = admin2
         assign_modal.confirm
         expect(find("#topic .assigned-to")).to have_content(admin2.username)
       end
@@ -99,7 +99,7 @@ describe "Assign | Assigning topics" do
         visit "/t/#{topic.id}"
 
         topic_page.click_assign_topic
-        assign_modal.select_suggested_assignee(admin2)
+        assign_modal.assignee = admin2
         assign_modal.confirm
 
         expect(assign_modal).to be_closed
@@ -118,7 +118,7 @@ describe "Assign | Assigning topics" do
         visit "/t/#{topic.id}"
 
         topic_page.click_assign_topic
-        assign_modal.select_suggested_assignee(admin2)
+        assign_modal.assignee = admin2
         assign_modal.confirm
 
         expect(assign_modal).to be_closed
@@ -134,7 +134,7 @@ describe "Assign | Assigning topics" do
         expect(page).to have_no_css("#topic .assigned-to")
 
         topic_page.click_assign_topic
-        assign_modal.select_suggested_assignee(admin2)
+        assign_modal.assignee = admin2
         assign_modal.confirm
 
         expect(find("#topic .assigned-to")).to have_content(admin2.username)
@@ -148,7 +148,7 @@ describe "Assign | Assigning topics" do
           visit "/t/#{topic.id}"
 
           topic_page.click_assign_topic
-          assign_modal.select_suggested_assignee(admin2)
+          assign_modal.assignee = admin2
           assign_modal.confirm
 
           expect(assign_modal).to be_closed

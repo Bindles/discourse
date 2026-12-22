@@ -477,6 +477,7 @@ RSpec.describe PostVoting::CommentsController do
     end
 
     it "should allow users to delete their own comment and publishes a message bus message" do
+      Fabricate.times(2, :post_voting_comment, post: answer)
       sign_in(comment.user)
 
       message =

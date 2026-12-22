@@ -25,7 +25,7 @@ describe "Assign | Assigning posts" do
 
   def assign_post(post, assignee)
     topic_page.click_assign_post(post)
-    assign_modal.select_suggested_assignee(assignee)
+    assign_modal.assignee = assignee
     assign_modal.confirm
   end
 
@@ -66,7 +66,7 @@ describe "Assign | Assigning posts" do
       visit "/t/#{topic.id}"
 
       topic_page.click_assign_post(post2)
-      assign_modal.search_for_assignee(searchable_staff_user)
+      assign_modal.assignee = searchable_staff_user
 
       find("body").send_keys(:tab)
       find("body").send_keys(:control, :enter)

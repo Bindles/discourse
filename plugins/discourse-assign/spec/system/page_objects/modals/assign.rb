@@ -3,11 +3,7 @@
 module PageObjects
   module Modals
     class Assign < PageObjects::Modals::Base
-      def select_suggested_assignee(assignee)
-        assignee_chooser.select_row_by_value(assignee.username)
-      end
-
-      def search_for_assignee(assignee)
+      def assignee=(assignee)
         assignee = assignee.is_a?(Group) ? assignee.name : assignee.username
         find(".control-group input").fill_in(with: assignee)
         find("li[data-value='#{assignee}']").click
