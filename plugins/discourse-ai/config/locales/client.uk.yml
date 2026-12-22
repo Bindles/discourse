@@ -387,7 +387,6 @@ uk:
       review_scan:
         aria_label: "Зведення сканування ШІ"
         all: "Всі"
-        in_filter: "У фільтрі:"
         pagination:
           previous: "Попередні"
           next: "Далі"

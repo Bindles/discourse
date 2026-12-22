@@ -5566,6 +5566,9 @@ sv:
     required_tags_from_group:
       one: "Du måste omfatta minst %{count} %{tag_group_name}-tagg. Taggarna i den här gruppen är: %{tags}."
       other: "Du måste omfatta minst %{count} %{tag_group_name}-taggar. Taggarna i den här gruppen är: %{tags}."
+    required_tags_from_group_without_names:
+      one: "Du måste inkludera åtminstone %{count} %{tag_group_name} tagg."
+      other: "Du måste inkludera åtminstone %{count} %{tag_group_name} taggar."
     limited_to_one_tag_from_group: "Taggarna %{tags} kan inte användas samtidigt. Ta bara med en av dem."
     invalid_target_tag: "kan inte vara en synonym till en synonym"
     synonyms_exist: "tillåts inte medan synonymer finns"

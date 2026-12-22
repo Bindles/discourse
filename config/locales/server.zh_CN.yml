@@ -3747,7 +3747,7 @@ zh_CN:
       text_body_template: |
         您好，
 
-        这是来自 %{site_name} 的自动消息，通知您[您的帖子](%{base_url}%{url}已被隐藏。
+        这是来自 %{site_name} 的自动消息，通知您[您的帖子](%{base_url}%{url})已被隐藏。
 
         您的帖子将保持隐藏状态，直到工作人员审核为止。
 
@@ -5501,6 +5501,8 @@ zh_CN:
         other: '“%{category}”类别不允许使用“%{tags}”标签。请将其移除。'
     required_tags_from_group:
       other: "您必须至少包含 %{count} 个%{tag_group_name}标签。此组中的标签包括：%{tags}。"
+    required_tags_from_group_without_names:
+      other: "你必须选择至少%{count}个%{tag_group_name}标签。"
     limited_to_one_tag_from_group: "标签 %{tags} 不能同时使用。请仅包含其中一个标签。"
     invalid_target_tag: "不能是同义词的同义词"
     synonyms_exist: "存在同义词时不允许"
