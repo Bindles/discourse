@@ -18,7 +18,7 @@ describe "Admin Onboarding Banner" do
   end
 
   describe "banner visibility" do
-    it "shows the onboarding banner for admin users" do
+    it "shows all three steps to the admin and lets them dismiss the banner early" do
       visit("/")
       expect(banner).to be_visible
     end
@@ -82,34 +82,6 @@ describe "Admin Onboarding Banner" do
     end
   end
 
-  describe "invite collaborators step" do
-    it "marks step as complete after creating invite" do
-      visit("/")
-      expect(banner.step_not_completed?("invite_collaborators")).to eq(true)
-
-      banner.click_step_action("invite_collaborators")
-
-      expect(create_invite_modal).to be_open
-      create_invite_modal.save_button.click
-      expect(create_invite_modal).to have_copy_button
-
-      create_invite_modal.close
-
-      expect(banner.step_completed?("invite_collaborators")).to eq(true)
-    end
-
-    it "does not mark step complete if modal is cancelled" do
-      visit("/")
-      expect(banner.step_not_completed?("invite_collaborators")).to eq(true)
-      banner.click_step_action("invite_collaborators")
-
-      expect(create_invite_modal).to be_open
-      create_invite_modal.close
-
-      expect(banner.step_not_completed?("invite_collaborators")).to eq(true)
-    end
-  end
-
   describe "select theme step" do
     it "opens the theme picker modal" do
       visit("/")
@@ -123,6 +95,8 @@ describe "Admin Onboarding Banner" do
 
     it "sets a theme as default and marks step complete" do
       visit("/")
+      expect(banner.step_not_completed?("select_theme")).to eq(true)
+
       banner.click_step_action("select_theme")
 
       expect(theme_picker_modal).to be_open

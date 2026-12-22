@@ -29,6 +29,7 @@ class Auth::GoogleOAuth2Authenticator < Auth::ManagedAuthenticator
   end
 
   def register_middleware(omniauth)
+    require "omniauth-google-oauth2"
     options = {
       # `state` is the CSRF nonce binding the callback to the browser session
       # that started the flow. It must stay server-generated, so keep it out of

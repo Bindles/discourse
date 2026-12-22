@@ -56,6 +56,7 @@ RSpec.describe "Discourse Workflows" do
     workflows_page.visit_index
 
     expect(workflows_page).to have_failed_workflow(failed_workflow)
+    expect(workflows_page).to have_workflow(recovered_workflow.name)
     expect(workflows_page).to have_no_failed_workflow(recovered_workflow)
   end
 
@@ -120,7 +121,7 @@ RSpec.describe "Discourse Workflows" do
             "id" => "trigger-1",
             "type" => "trigger:manual",
             "typeVersion" => "1.0",
-            "name" => "Manual trigger",
+            "name" => "Unavailable node",
             "position" => {
               "x" => 100,
               "y" => 100,
@@ -135,6 +136,8 @@ RSpec.describe "Discourse Workflows" do
         },
       )
     end
+
+    let(:node_id) { "trigger.1" }
 
     def count_workflow_updates
       count = 0

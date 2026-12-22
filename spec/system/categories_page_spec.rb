@@ -4,7 +4,6 @@ RSpec.describe "Categories Page" do
   fab!(:admin)
   fab!(:category)
   fab!(:subcategory) { Fabricate(:category, parent_category: category) }
-  fab!(:topics) { Fabricate.times(3, :topic_with_op, category: subcategory) }
   let(:category_page) { PageObjects::Pages::Category.new }
   before { CategoryFeaturedTopic.feature_topics }
 
@@ -50,7 +49,9 @@ RSpec.describe "Categories Page" do
       expect(category_selector).to have_selected_name(category.name)
       expect(subcategory_selector).to have_selected_name(subcategory.name)
 
-      category_page.visit_general(category, subcategory)
+      category_page.click_edit_category
+      expect(page).to have_current_path("/c/#{category.slug}/#{subcategory.slug}/edit/general")
+
       category_page.back_to_category
       expect(category_selector).to have_selected_name(category.name)
       expect(subcategory_selector).to have_selected_name(subcategory.name)

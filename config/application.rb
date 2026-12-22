@@ -56,6 +56,17 @@ if defined?(Bundler)
   Bundler.require(*bundler_groups)
 end
 
+if Rails.env.production?
+  require "json_schemer"
+  require "omniauth-facebook"
+  require "omniauth-github"
+  require "omniauth-google-oauth2"
+  require "omniauth-twitter"
+  require "rqrcode"
+end
+
+require "discourse_dev_assets" if Rails.env.development?
+
 require_relative "../lib/require_dependency_backward_compatibility"
 
 module Discourse
@@ -209,12 +220,7 @@ module Discourse
       Plugin.initialization_guard { Discourse.activate_plugins! }
     end
 
-    # Use discourse-fonts gem to symlink fonts and generate .scss file
-    fonts_path = File.join(config.root, "public/fonts")
-    if !File.exist?(fonts_path) || File.realpath(fonts_path) != DiscourseFonts.path_for_fonts
-      File.delete(fonts_path) if File.exist?(fonts_path)
-      Discourse::Utils.atomic_ln_s(DiscourseFonts.path_for_fonts, fonts_path)
-    end
+    Discourse::Utils.atomic_ln_s(DiscourseFonts.path_for_fonts, config.root.join("public/fonts"))
 
     require "stylesheet/manager"
     require "svg_sprite"
