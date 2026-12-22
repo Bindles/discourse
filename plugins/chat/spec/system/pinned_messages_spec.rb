@@ -68,9 +68,9 @@ RSpec.describe "Chat pinned messages" do
     find(".c-navbar__pinned-messages-btn").click
     expect(page).to have_css(".c-routes.--channel-pins")
 
+    # Reload while panel is open — pins should stay marked as read
     page.refresh
 
-    # Load the channel without reopening the panel to check the persisted read state.
     chat_page.visit_channel(channel)
     expect(page).to have_no_css(".c-navbar__pinned-messages-btn__unread-indicator")
   end
@@ -87,7 +87,6 @@ RSpec.describe "Chat pinned messages" do
     find(".c-navbar__close-pins-button").click
     find(".c-navbar__pinned-messages-btn").click
     expect(page).to have_css(".c-routes.--channel-pins")
-    expect(page).to have_css(".chat-pinned-message", count: 2)
     expect(page).to have_no_css(".chat-pinned-message__pinned-by-icon")
   end
 

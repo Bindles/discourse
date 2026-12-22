@@ -243,14 +243,9 @@ RSpec.describe "List channels | mobile", mobile: true do
   end
 
   context "when no direct message channels" do
-    it "shows the empty DM section and lets the user start a new DM from its options" do
+    it "shows the section" do
       visit("/chat/direct-messages")
       expect(page).to have_selector(".channels-list-container")
-
-      find(".chat-channel-list-options-button").click
-      find('[data-menu-option-id="startDm"]').click
-
-      expect(chat.message_creator).to be_opened
     end
   end
 

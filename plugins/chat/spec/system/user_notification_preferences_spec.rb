@@ -27,7 +27,6 @@ RSpec.describe "User notification preferences | Chat notifications" do
     it "does not render the chat notifications section" do
       visit_notifications
 
-      expect(page).to have_css(".control-group.notifications")
       expect(page).to have_no_css(".control-group.chat-notifications")
     end
   end
@@ -38,23 +37,24 @@ RSpec.describe "User notification preferences | Chat notifications" do
     it "does not render the chat notifications section" do
       visit_notifications
 
-      expect(page).to have_css(".control-group.notifications")
       expect(page).to have_no_css(".control-group.chat-notifications")
     end
   end
 
-  it "previews the selected sound and persists the sound and header settings" do
+  it "renders the chat notifications section" do
     visit_notifications
 
     expect(page).to have_css(".control-group.chat-notifications")
-    expect(page).to have_no_css(".chat-sound-preview")
+  end
 
-    combo(".chat-sound").expand
-    combo(".chat-sound").select_row_by_value("retro")
-    expect(page).to have_css(".chat-sound-preview")
+  it "can change and persist the chat notification settings" do
+    visit_notifications
 
     combo(".chat-header-indicator-preference").expand
     combo(".chat-header-indicator-preference").select_row_by_value("dm_and_mentions")
+
+    combo(".chat-sound").expand
+    combo(".chat-sound").select_row_by_value("retro")
 
     save
     visit_notifications

@@ -29,6 +29,9 @@ describe "Emoji deny list" do
     end
 
     it "should remove denied emojis from page title, heading and body" do
+      topic = Fabricate(:topic, title: "Time for :monkey: business")
+      Fabricate(:post, topic: topic, raw: "We have no time to :monkey: around!")
+
       topic_page.visit_topic(topic)
       expect(page.title).to eq("Time for business - Discourse")
       expect(topic_page).to have_topic_title("Time for business")

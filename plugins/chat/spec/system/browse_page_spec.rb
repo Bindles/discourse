@@ -101,7 +101,9 @@ RSpec.describe "Browse page" do
         expect(browse_page).to have_selector(".chat-channel-card", count: 21)
       end
     end
+  end
 
+  context "when user has chat enabled" do
     context "when visiting tabs" do
       fab!(:category_channel_1) { Fabricate(:chat_channel, status: :open) }
       fab!(:category_channel_2) { Fabricate(:chat_channel, status: :read_only) }

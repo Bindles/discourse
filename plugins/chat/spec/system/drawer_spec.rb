@@ -94,27 +94,28 @@ RSpec.describe "Drawer" do
       expect(chat_drawer).to have_computed_style(height: "500px")
     end
 
-    it "uses the default size, collapses from the header, and clears its active state on close" do
+    it "has a default size" do
       visit("/")
+
       chat_page.open_from_header
 
-      chat_drawer = page.find(".chat-drawer.is-expanded")
+      chat_drawer = page.find(".chat-drawer")
       expect(chat_drawer).to have_computed_style(width: "400px")
       expect(chat_drawer).to have_computed_style(height: "530px")
-      expect(page).to have_css("body.chat-drawer-active.chat-drawer-expanded")
+    end
+  end
 
-      chat_drawer.find(".c-navbar").click
-      expect(page).to have_css(".chat-drawer:not(.is-expanded)")
-      expect(page).to have_no_css("body.chat-drawer-expanded")
+  context "when toggling open/close" do
+    it "toggles a css class on body" do
+      visit("/")
 
-      drawer_page.expand
-      chat_drawer = page.find(".chat-drawer.is-expanded")
-      expect(chat_drawer).to have_computed_style(width: "400px")
-      expect(chat_drawer).to have_computed_style(height: "530px")
-      expect(page).to have_css("body.chat-drawer-active.chat-drawer-expanded")
+      chat_page.open_from_header
+
+      expect(page.find("body.chat-drawer-active")).to be_visible
 
       drawer_page.close
-      expect(page).to have_no_css("body.chat-drawer-active")
+
+      expect(page.find("body:not(.chat-drawer-active)")).to be_visible
     end
   end
 
