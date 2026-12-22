@@ -239,14 +239,7 @@ export default class SearchMenu extends Component {
   }
 
   @action
-  updateTypeFilter(value, { cancelPendingSearch = false } = {}) {
-    if (cancelPendingSearch) {
-      cancel(this._debouncer);
-      this.cancel();
-      this.loading = false;
-      this.invalidTerm = false;
-      this.suggestionKeyword = false;
-    }
+  updateTypeFilter(value) {
     this.typeFilter = value;
   }
 
