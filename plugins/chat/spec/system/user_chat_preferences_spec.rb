@@ -49,7 +49,7 @@ RSpec.describe "User chat preferences" do
 
     form.field("chat_separate_sidebar_mode").select("fullscreen")
     form.submit
-    expect(user_preferences_chat_page).to have_saved
+    expect(page).to have_css(".save-controls .saved")
     user_preferences_chat_page.visit
 
     expect(

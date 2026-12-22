@@ -34,6 +34,9 @@ RSpec.describe "Browse page" do
 
     it "shows matching channels" do
       chat_page.visit_browse
+      expect(browse_page).to have_channel(name: foo.name)
+      expect(browse_page).to have_channel(name: bar.name)
+
       browse_page.search(foo.name)
       expect(browse_page).to have_channel(name: foo.name)
       expect(browse_page).to have_no_channel(name: bar.name)

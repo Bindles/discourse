@@ -81,7 +81,7 @@ RSpec.describe "Support Category Type Setup" do
     category_type_selector.remove_selected_option("Support")
     banner.click_save
 
-    expect(page).to have_current_path(%r{\A/c/no-longer-support/\d+\z})
+    expect(page).to have_current_path("/c/no-longer-support/edit/general")
     expect(page).to have_no_css(".d-nav-submenu__tabs .edit-category-support")
     category = Category.find_by(name: "No longer support")
     expect(category.category_types.keys).to eq(%i[discussion])
