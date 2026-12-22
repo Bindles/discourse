@@ -64,7 +64,7 @@ describe "DFilterControls" do
       expect(filter_controls).to have_no_results_reset_button
 
       filter_controls.click_no_results_reset_button
-      expect(filter_controls.search_input_value).to eq("")
+      expect(filter_controls.component).to have_field(class: "d-filter-controls__input", with: "")
       expect(page).to have_css(".admin-plugins-list__row", count: 2)
     end
 
@@ -79,7 +79,7 @@ describe "DFilterControls" do
       expect(filter_controls).to have_reset_button
 
       filter_controls.click_reset_button
-      expect(filter_controls.search_input_value).to eq("")
+      expect(filter_controls.component).to have_field(class: "d-filter-controls__input", with: "")
       expect(page).to have_css(".admin-plugins-list__row", count: 2)
     end
   end
