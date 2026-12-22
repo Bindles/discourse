@@ -303,7 +303,7 @@ describe "Viewing reviewable item" do
   describe "when the reviewable item is a queued post" do
     fab!(:reviewable_queued_post)
 
-    it "asks whether the queued post has a problem, answering Yes before No" do
+    it "lists Yes before No for a queued post and lets staff edit its content" do
       review_page.visit_reviewable(reviewable_queued_post)
 
       expect(review_page).to have_context_question(

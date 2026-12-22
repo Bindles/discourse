@@ -33,8 +33,7 @@ if ENV["LOAD_PLUGINS"].nil? && plugin_spec_requested
 end
 
 RSpec.configuration.add_setting :system_test_headful, default: !!ARGV.delete("--headful")
-RSpec.configuration.add_setting :system_test_debug_client_settled,
-                                default: !!ARGV.delete("--debug-client-settled")
+ENV["CAPYBARA_PLAYWRIGHT_DEBUG_CLIENT_SETTLED"] = "1" if ARGV.delete("--debug-client-settled")
 
 if ARGV.any? { |arg| arg.include?("RspecPerformanceFormatter") }
   ENV["DISCOURSE_RSPEC_PERFORMANCE_FORMATTER"] = "1"

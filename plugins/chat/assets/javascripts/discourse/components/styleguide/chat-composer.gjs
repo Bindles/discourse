@@ -20,13 +20,6 @@ import StyleguideExample from "discourse/plugins/styleguide/discourse/components
   discourseImport: "optional",
 };
 
-class DemoChannelComposer extends Channel {
-  get presenceChannelName() {
-    // The fabricated channel has no server-side presence channel.
-    return null;
-  }
-}
-
 export default class ChatStyleguideChatComposer extends Component {
   @service chatChannelComposer;
   @service chatChannelPane;
@@ -55,7 +48,7 @@ export default class ChatStyleguideChatComposer extends Component {
   <template>
     <StyleguideExample @title="<ChatComposer>">
       <StyleguideComponent>
-        <DemoChannelComposer
+        <Channel
           @channel={{this.channel}}
           @onSendMessage={{this.onSendMessage}}
         />

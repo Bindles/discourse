@@ -1,10 +1,9 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
 import { action } from "@ember/object";
-import { cancel } from "@ember/runloop";
 import { service } from "@ember/service";
 import { ajax } from "discourse/lib/ajax";
-import discourseLater from "discourse/lib/later";
+import discourseDebounce from "discourse/lib/debounce";
 import Category from "discourse/models/category";
 import DButton from "discourse/ui-kit/d-button";
 import dConcatClass from "discourse/ui-kit/helpers/d-concat-class";
@@ -21,13 +20,6 @@ export default class DiscourseTemplatesButton extends Component {
   @service composer;
 
   @tracked copyConfirm = false;
-
-  #resetCopyTimer;
-
-  willDestroy() {
-    super.willDestroy(...arguments);
-    cancel(this.#resetCopyTimer);
-  }
 
   async fetchRaw() {
     const topic = this.args.outletArgs.model;
@@ -108,8 +100,7 @@ export default class DiscourseTemplatesButton extends Component {
     const text = await this.fetchRaw();
     navigator.clipboard.writeText(text);
     this.copyConfirm = true;
-    cancel(this.#resetCopyTimer);
-    this.#resetCopyTimer = discourseLater(this.resetCopyButton, 2000);
+    discourseDebounce(this.resetCopyButton, 2000);
   }
 
   @action

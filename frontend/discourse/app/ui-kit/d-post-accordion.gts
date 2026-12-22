@@ -3,9 +3,7 @@ import { fn } from "@ember/helper";
 import { action } from "@ember/object";
 import type Owner from "@ember/owner";
 import { trackedSet } from "@ember/reactive/collections";
-import didInsert from "@ember/render-modifiers/modifiers/did-insert";
 import didUpdate from "@ember/render-modifiers/modifiers/did-update";
-import willDestroy from "@ember/render-modifiers/modifiers/will-destroy";
 import DPostAccordionItem, {
   type DPostAccordionPost,
 } from "./d-post-accordion-item.gts";
@@ -41,12 +39,11 @@ interface DPostAccordionSignature {
 
 export default class DPostAccordion extends Component<DPostAccordionSignature> {
   expandedIds = trackedSet<number>();
-  #postIds: number[] = [];
 
   constructor(owner: Owner, args: DPostAccordionSignature["Args"]) {
     super(owner, args);
 
-    this.#resetExpandedIds();
+    this.resetExpandedIds();
   }
 
   get posts() {
@@ -58,25 +55,31 @@ export default class DPostAccordion extends Component<DPostAccordionSignature> {
   }
 
   @action
-  clearPostIds() {
-    this.#postIds = [];
-  }
+  resetExpandedIds() {
+    const defaultExpanded = this.args.defaultExpanded;
 
-  @action
-  resetOnPostsChange() {
-    const posts = this.posts;
-    if (
-      posts.length !== this.#postIds.length ||
-      posts.some((post, index) => post.id !== this.#postIds[index])
-    ) {
-      this.#resetExpandedIds();
+    this.expandedIds.clear();
+
+    switch (defaultExpanded) {
+      case "all":
+        this.posts.forEach((post) => this.expandedIds.add(post.id));
+        break;
+      case "none":
+        break;
+      case "first":
+      case "":
+      default:
+        const firstPostId = this.args.posts?.[0]?.id;
+        if (firstPostId) {
+          this.expandedIds.add(firstPostId);
+        }
     }
   }
 
   @action
   toggleAllExpanded() {
     if (this.allExpanded) {
-      this.#resetExpandedIds();
+      this.resetExpandedIds();
     } else {
       this.posts.forEach((post) => this.expandedIds.add(post.id));
     }
@@ -94,35 +97,12 @@ export default class DPostAccordion extends Component<DPostAccordionSignature> {
     return this.expandedIds.has(postId);
   }
 
-  #resetExpandedIds() {
-    const defaultExpanded = this.args.defaultExpanded;
-    this.#postIds = this.posts.map((post) => post.id);
-    this.expandedIds.clear();
-
-    switch (defaultExpanded) {
-      case "all":
-        this.#postIds.forEach((id) => this.expandedIds.add(id));
-        break;
-      case "none":
-        break;
-      case "first":
-      case "":
-      default:
-        const firstPostId = this.#postIds[0];
-        if (firstPostId) {
-          this.expandedIds.add(firstPostId);
-        }
-    }
-  }
-
   <template>
     {{#if this.posts.length}}
       <aside
         class="d-post-accordion"
         ...attributes
-        {{didInsert this.resetOnPostsChange}}
-        {{didUpdate this.resetOnPostsChange this.posts}}
-        {{willDestroy this.clearPostIds}}
+        {{didUpdate this.resetExpandedIds this.posts}}
       >
         <div class="d-post-accordion__layout">
           <div class="d-post-accordion__header">

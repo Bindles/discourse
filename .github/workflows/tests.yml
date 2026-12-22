@@ -228,6 +228,9 @@ jobs:
           echo "$minio_ip minio.local discoursetest.minio.local" | sudo tee -a /etc/hosts
           curl --fail --retry 10 --retry-connrefused --retry-delay 1 http://minio.local:9000/minio/health/ready
 
+      - name: Link fonts before parallel Rails boots
+        run: ln -sfn "$(bundle exec ruby -rdiscourse_fonts -e 'print DiscourseFonts.path_for_fonts')" public/fonts
+
       - parallel:
           - name: Prepare test databases
             env:

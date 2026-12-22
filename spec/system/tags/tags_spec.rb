@@ -347,7 +347,6 @@ describe "Tags" do
       # this ensures originalTags is set from topic.tags
       expect(page).to have_css(".mini-tag-chooser", text: "tag-one")
 
-      page.execute_script("globalThis.__discourseSystemTestFastDraftAutosave = true")
       composer.fill_content("Updated content for draft test")
 
       draft = nil

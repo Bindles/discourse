@@ -325,22 +325,7 @@ RSpec.describe "Navigate with mobile tab bar", mobile: true do
     )
   end
 
-  it "takes the user from a topic back to the list they opened it from when they tap the current tab" do
-    category = Fabricate(:category)
-    topic = Fabricate(:post, topic: Fabricate(:topic, category:)).topic
-    visit(category.url)
-
-    PageObjects::Components::TopicList.new.visit_topic(topic)
-
-    expect(page).to have_current_path(%r{\A/t/})
-    expect(page).to have_css("html.mobile-tab-bar-nested")
-
-    tab_bar.click_tab("main")
-
-    expect(page).to have_current_path(category.url)
-  end
-
-  it "shows the full logo on a section's top level and a back button below it" do
+  it "shows the logo at the top level and returns there with the back button or active tab" do
     category = Fabricate(:category)
     topic = Fabricate(:post, topic: Fabricate(:topic, category:)).topic
     visit(category.url)

@@ -1,10 +1,9 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
 import { action } from "@ember/object";
-import { cancel, type Timer } from "@ember/runloop";
 import { modifier } from "ember-modifier";
+import discourseDebounce from "discourse/lib/debounce";
 import { bind } from "discourse/lib/decorators";
-import discourseLater from "discourse/lib/later";
 import { clipboardCopy } from "discourse/lib/utilities";
 import DButton from "discourse/ui-kit/d-button";
 
@@ -50,13 +49,7 @@ export default class DCopyButton extends Component<DCopyButtonSignature> {
     this._wasCopied = isCopied;
   });
 
-  #restoreTimer: Timer | undefined;
   declare _wasCopied: boolean | undefined;
-
-  willDestroy() {
-    super.willDestroy();
-    cancel(this.#restoreTimer);
-  }
 
   get copyIcon() {
     return this.showCopied ? "check" : this.args.icon || "copy";
@@ -108,12 +101,15 @@ export default class DCopyButton extends Component<DCopyButtonSignature> {
   _showCopied() {
     this.showCopied = true;
 
-    cancel(this.#restoreTimer);
-    this.#restoreTimer = discourseLater(this._restoreButton, 3000);
+    discourseDebounce(this._restoreButton, 3000);
   }
 
   @bind
   _restoreButton() {
+    if (this.isDestroying) {
+      return;
+    }
+
     this.showCopied = false;
   }
 

@@ -14,7 +14,7 @@ RSpec.describe "Dates separators" do
     sign_in(current_user)
   end
 
-  it "pins Today's date on opening the channel at the live edge",
+  it "pins Today's date when its separator scrolls out of view",
      time: Time.zone.parse("2026-05-01 12:00:00") do
     Fabricate(:chat_message, chat_channel: channel_1, user: current_user, created_at: 2.days.ago)
     # Pinning needs a day taller than the scrollport, not a full page of messages.
@@ -29,14 +29,6 @@ RSpec.describe "Dates separators" do
     chat_page.visit_channel(channel_1)
 
     today = ".chat-message-separator-date[data-id='#{today_message.id}']"
-    expect(page).to have_css(
-      "#{today} .chat-message-separator__text-container.is-pinned",
-      text: I18n.t("js.chat.chat_message_separator.today"),
-    )
-    expect(page).to have_css(
-      ".chat-message-separator-date.with-last-visit .chat-message-separator__text-container:not(.is-pinned)",
-      text: I18n.t("js.chat.last_visit"),
-    )
 
     scroller = find(".chat-channel .chat-messages-scroller")
     scroller.scroll_to(0, -10_000)

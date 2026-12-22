@@ -119,7 +119,6 @@ describe "Composer - Drafts" do
       visit "/new-topic"
 
       composer.fill_title("this is a test topic")
-      page.execute_script("globalThis.__discourseSystemTestFastDraftAutosave = true")
       composer.fill_content("a b c d e f g")
 
       try_until_success(reason: "Relies on an Ember debounce to update the draft") do
@@ -470,7 +469,6 @@ describe "Composer - Drafts" do
         topic_reply_choice_dialog.click_cancel
         expect(topic_reply_choice_dialog).to be_closed
 
-        page.execute_script("globalThis.__discourseSystemTestFastDraftAutosave = true")
         composer.fill_content("This is my updated draft content, wow very impressive.")
 
         try_until_success(reason: "Relies on waiting a few seconds for the draft to autosave") do
@@ -491,13 +489,11 @@ describe "Composer - Drafts" do
       topic_page.click_reply_button
 
       expect(composer).to be_opened
-      page.execute_script("globalThis.__discourseSystemTestFastDraftAutosave = true")
       composer.fill_content("this is a reply draft")
 
       try_until_success(reason: "wait for draft to be saved") do
         expect(Draft.where(user: current_user).count).to eq(1)
       end
-      page.execute_script("delete globalThis.__discourseSystemTestFastDraftAutosave")
 
       composer.open_composer_actions
       composer.select_action_by_id("reply_as_new_topic")

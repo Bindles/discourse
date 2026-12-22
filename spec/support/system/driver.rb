@@ -71,8 +71,7 @@ module SystemDrivers
         "!document.querySelector('discourse-assets') || !!document.querySelector('#main.ember-application')",
       args: apply_base_chrome_args(allow_network: hosts, headless_shell: headless_shell),
       block_service_workers: true,
-      # Only the main session without custom network settings can reuse its page.
-      fresh_context_on_reset: headless_shell && (hosts.any? || Capybara.session_name != :default),
+      fresh_context_on_reset: headless_shell,
       download_root: Downloads::FOLDER,
       track_network: (true if ENV["TAKE_SCREENSHOTS"] == "1"),
     }.compact
@@ -94,10 +93,6 @@ module SystemDrivers
     @chromium_headless_mode ||= MiniCapybaraDriver.chromium_headless_mode
   end
   private_class_method :chromium_headless_mode
-
-  def self.reuse_page?(example)
-    chromium_headless_shell?(example) && allow_network_hosts(example).empty?
-  end
 
   def self.device_scale_factor
     [ENV["CHROME_DEVICE_SCALE_FACTOR"].to_i, 1].max
