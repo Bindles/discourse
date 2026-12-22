@@ -34,6 +34,11 @@ RSpec.describe "Nested view depth and nesting" do
       nested_view.click_load_more_children(chain[1])
 
       expect(nested_view).to have_post_at_depth(chain[3], depth: 2)
+      expect(nested_view).to have_no_replies_toggle_for(chain[2])
+
+      expect(nested_view).to have_depth_line_for(chain[0])
+      expect(nested_view).to have_depth_line_for(chain[1])
+      expect(nested_view).to have_no_depth_line_for(chain[2])
     end
 
     it "allows deeper nesting with higher max depth" do

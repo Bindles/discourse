@@ -357,7 +357,7 @@ describe "Admin Customize Themes Config Area Page" do
     expect(config_area).to have_no_name_filter_input
   end
 
-  it "lets an admin create a component and warns before leaving it unassigned" do
+  it "allows a user to create a new component" do
     config_area.visit.click_install_button.create_new_theme(
       name: "some new component",
       component: true,

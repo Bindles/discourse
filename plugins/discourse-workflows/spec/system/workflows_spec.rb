@@ -121,7 +121,7 @@ RSpec.describe "Discourse Workflows" do
             "id" => "trigger-1",
             "type" => "trigger:manual",
             "typeVersion" => "1.0",
-            "name" => "Unavailable node",
+            "name" => "Manual trigger",
             "position" => {
               "x" => 100,
               "y" => 100,
@@ -136,8 +136,6 @@ RSpec.describe "Discourse Workflows" do
         },
       )
     end
-
-    let(:node_id) { "trigger.1" }
 
     def count_workflow_updates
       count = 0

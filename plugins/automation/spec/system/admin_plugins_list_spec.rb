@@ -15,7 +15,7 @@ describe "Admin Plugins List" do
     Plugin::Instance.parse_from_source(Rails.root.join("plugins/automation/plugin.rb").to_s)
   end
 
-  it "shows Automation metadata, lets admins toggle it, and links to configuration" do
+  it "shows the list of plugins" do
     admin_plugins_list_page.visit
 
     expect(admin_plugins_list_page.find_plugin("automation")).to have_css(

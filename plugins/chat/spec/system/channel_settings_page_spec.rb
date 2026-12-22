@@ -67,7 +67,7 @@ RSpec.describe "Channel - Info - Settings page" do
   context "as regular user of channel" do
     before { channel_1.add(current_user) }
 
-    it "shows read-only channel info without admin controls" do
+    it "shows channel info" do
       chat_page.visit_channel_settings(channel_1)
 
       expect(page).to have_current_path("/chat/c/#{channel_1.slug}/#{channel_1.id}/info/settings")
@@ -185,7 +185,7 @@ RSpec.describe "Channel - Info - Settings page" do
 
     before { channel_1.add(current_user) }
 
-    it "can edit the channel name and description" do
+    it "can edit name" do
       chat_page.visit_channel_settings(channel_1)
 
       edit_modal = channel_settings_page.open_edit_modal

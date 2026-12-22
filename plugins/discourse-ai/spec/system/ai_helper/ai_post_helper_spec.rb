@@ -56,11 +56,7 @@ RSpec.describe "AI Post helper" do
 
       post_ai_helper.click_ai_button
       expect(post_ai_helper).to have_post_ai_helper_options
-    end
-
-    it "should not have the mobile post AI helper" do
-      select_post_text(post)
-      post_ai_helper.click_ai_button
+      expect(post_ai_helper).to have_no_post_selection_primary_buttons
       expect(post_ai_helper).to have_no_mobile_post_ai_helper
       expect(post_ai_helper).to have_highlighted_text
       find("article[data-post-id='#{post.id}']").click

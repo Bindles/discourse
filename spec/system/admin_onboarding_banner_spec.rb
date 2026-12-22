@@ -21,18 +21,9 @@ describe "Admin Onboarding Banner" do
     it "shows all three steps to the admin and lets them dismiss the banner early" do
       visit("/")
       expect(banner).to be_visible
-    end
-
-    it "shows all three onboarding steps" do
-      visit("/")
       expect(banner.step("select_theme")).to be_present
       expect(banner.step("invite_collaborators")).to be_present
       expect(banner.step("start_posting")).to be_present
-    end
-
-    it "can close the banner prematurely" do
-      visit("/")
-      expect(banner).to be_visible
 
       banner.close
 
@@ -79,6 +70,28 @@ describe "Admin Onboarding Banner" do
 
       expect(predefined_topics_modal).to be_closed
       expect(banner.step_not_completed?("start_posting")).to eq(true)
+    end
+  end
+
+  describe "invite collaborators step" do
+    it "only completes the step after the admin creates an invite" do
+      visit("/")
+      expect(banner.step_not_completed?("invite_collaborators")).to eq(true)
+
+      banner.click_step_action("invite_collaborators")
+      expect(create_invite_modal).to be_open
+      create_invite_modal.close
+      expect(create_invite_modal).to be_closed
+      expect(banner.step_not_completed?("invite_collaborators")).to eq(true)
+
+      banner.click_step_action("invite_collaborators")
+      expect(create_invite_modal).to be_open
+      create_invite_modal.save_button.click
+      expect(create_invite_modal).to have_copy_button
+
+      create_invite_modal.close
+
+      expect(banner.step_completed?("invite_collaborators")).to eq(true)
     end
   end
 
