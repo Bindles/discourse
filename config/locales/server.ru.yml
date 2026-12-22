@@ -5979,7 +5979,13 @@ ru:
       few: "Укажите как минимум %{count} тега из группы «%{tag_group_name}». Группа содержит следующие теги: %{tags}."
       many: "Укажите как минимум %{count} тегов из группы «%{tag_group_name}». Группа содержит следующие теги: %{tags}."
       other: "Укажите как минимум %{count} тега из группы «%{tag_group_name}». Группа содержит следующие теги: %{tags}."
+    required_tags_from_group_without_names:
+      one: "Вы должны указать как минимум %{count} тег из группы %{tag_group_name}."
+      few: "Вы должны указать как минимум %{count} тег из группы %{tag_group_name}."
+      many: "Вы должны указать как минимум %{count} тега из группы %{tag_group_name}."
+      other: "Вы должны указать как минимум %{count} тегов из группы %{tag_group_name}."
     limited_to_one_tag_from_group: "Теги %{tags} нельзя использовать одновременно. Используйте только один из них."
+    limited_to_one_tag_from_group_without_names: "Некоторые теги этой темы нельзя использовать одновременно."
     invalid_target_tag: "не может быть синонимом синонима"
     synonyms_exist: "не допускается, пока существуют синонимы"
     user_not_permitted: "Вы не можете добавлять тег к темам"

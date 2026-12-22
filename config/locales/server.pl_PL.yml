@@ -5973,7 +5973,13 @@ pl_PL:
       few: "Musisz dołączyć co najmniej %{count} %{tag_group_name} tagi. Tagi w tej grupie to: %{tags}."
       many: "Musisz dołączyć co najmniej %{count} %{tag_group_name} tagów. Tagi w tej grupie to: %{tags}."
       other: "Musisz dołączyć co najmniej %{count} %{tag_group_name} tagów. Tagi w tej grupie to: %{tags}."
+    required_tags_from_group_without_names:
+      one: "Musisz dołączyć co najmniej %{count} %{tag_group_name} tag."
+      few: "Musisz dołączyć co najmniej %{count} %{tag_group_name} tagi."
+      many: "Musisz dołączyć co najmniej %{count} %{tag_group_name} tagów."
+      other: "Musisz dołączyć co najmniej %{count} %{tag_group_name} tagów."
     limited_to_one_tag_from_group: "Tagi %{tags} nie mogą być używane jednocześnie. Prosimy o uwzględnienie tylko jednego z nich."
+    limited_to_one_tag_from_group_without_names: "Niektóre tagi w tym temacie nie mogą być używane jednocześnie."
     invalid_target_tag: "nie może być synonimem synonimu"
     synonyms_exist: "nie jest dozwolone, gdy istnieją synonimy"
     user_not_permitted: "Nie masz uprawnień do tagowania tematów"

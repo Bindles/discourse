@@ -4732,6 +4732,10 @@ he:
       one: "עליך לכלול לפחות תגית %{tag_group_name} %{count}. התגיות בקבוצה הזאת הן: %{tags}."
       two: "עליך לכלול לפחות %{count} תגיות %{tag_group_name}. התגיות בקבוצה הזאת הן: %{tags}."
       other: "עליך לכלול לפחות %{count} תגיות %{tag_group_name}. התגיות בקבוצה הזאת הן: %{tags}."
+    required_tags_from_group_without_names:
+      one: "עליך לכלול תגית %{tag_group_name} %{count} לפחות"
+      two: "עליך לכלול %{count} תגיות %{tag_group_name} לפחות"
+      other: "עליך לכלול %{count} תגיות %{tag_group_name} לפחות"
     limited_to_one_tag_from_group: "אי אפשר להשתמש בתגיות %{tags} בו־זמנית. נא לכלול רק אחת מהן."
     invalid_target_tag: "לא יכול להיות מילה נרדפת של מילה נרדפת"
     synonyms_exist: "אסור לשימוש כל עוד קיימות מילים נרדפות"

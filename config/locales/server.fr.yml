@@ -5702,7 +5702,11 @@ fr:
     required_tags_from_group:
       one: "Vous devez inclure au moins %{count} étiquette %{tag_group_name}. Les étiquettes associées à ce groupe sont : %{tags}"
       other: "Vous devez inclure au moins %{count} étiquettes %{tag_group_name}. Les étiquettes associées à ce groupe sont : %{tags}"
+    required_tags_from_group_without_names:
+      one: "Vous devez inclure au moins %{count} étiquette du groupe %{tag_group_name}."
+      other: "Vous devez inclure au moins %{count} étiquettes du groupe %{tag_group_name}."
     limited_to_one_tag_from_group: "Les étiquettes %{tags} ne peuvent pas être utilisées simultanément. Merci de n'en inclure qu'une seule."
+    limited_to_one_tag_from_group_without_names: "Certaines étiquettes de ce sujet ne peuvent pas être utilisées simultanément."
     invalid_target_tag: "ne peut pas être un synonyme d'un synonyme"
     synonyms_exist: "n'est pas autorisé lorsque des synonymes existent"
     user_not_permitted: "Vous n'avez pas l'autorisation d'étiqueter des sujets"

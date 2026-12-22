@@ -5691,7 +5691,11 @@ de:
     required_tags_from_group:
       one: "Du musst mindestens %{count} „%{tag_group_name}“-Schlagwort hinzufügen. Die Schlagwörter in dieser Gruppe sind: %{tags}."
       other: "Du musst mindestens %{count} „%{tag_group_name}“-Schlagwörter hinzufügen. Die Schlagwörter in dieser Gruppe sind: %{tags}."
+    required_tags_from_group_without_names:
+      one: "Sie müssen mindestens %{count} %{tag_group_name} Schlagwort enthalten."
+      other: "Sie müssen mindestens %{count} %{tag_group_name} Schlagwörter enthalten."
     limited_to_one_tag_from_group: "Die Schlagwörter %{tags} können nicht gleichzeitig verwendet werden. Bitte füge nur eines von ihnen ein."
+    limited_to_one_tag_from_group_without_names: "Einige der Schlagwörter dieses Themas können nicht gleichzeitig verwendet werden."
     invalid_target_tag: "kann kein Synonym für ein Synonym sein"
     synonyms_exist: "ist nicht erlaubt, solange Synonyme existieren"
     user_not_permitted: "Du darfst keine Themen mit Schlagwörtern versehen"

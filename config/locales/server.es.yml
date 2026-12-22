@@ -5690,7 +5690,11 @@ es:
     required_tags_from_group:
       one: "Debes incluir al menos %{count} etiqueta de %{tag_group_name}. Las etiquetas en este grupo son: %{tags}."
       other: "Debes incluir al menos %{count} etiquetas de %{tag_group_name}. Las etiquetas en este grupo son: %{tags}."
+    required_tags_from_group_without_names:
+      one: "Debes incluir al menos %{count} etiqueta %{tag_group_name}."
+      other: "Debes incluir al menos %{count} etiquetas %{tag_group_name}."
     limited_to_one_tag_from_group: "Las etiquetas %{tags} no pueden utilizarse simultáneamente. Incluye solo una de ellas."
+    limited_to_one_tag_from_group_without_names: "Algunas de las etiquetas de este tema no se pueden usar simultáneamente."
     invalid_target_tag: "no puede ser el sinónimo de un sinónimo"
     synonyms_exist: "no está permitido mientras existan sinónimos"
     user_not_permitted: "No tienes permisos para etiquetar temas"
