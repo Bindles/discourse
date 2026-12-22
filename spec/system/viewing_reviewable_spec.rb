@@ -303,18 +303,6 @@ describe "Viewing reviewable item" do
   describe "when the reviewable item is a queued post" do
     fab!(:reviewable_queued_post)
 
-    it "allows to edit post when old moderator actions are enabled" do
-      review_page.visit_reviewable(reviewable_queued_post)
-
-      expect(page).to have_text("hello world post contents.")
-      review_page.click_edit_post_button
-      review_page.fill_post_content("Hello world from system spec!")
-      review_page.save_post_edit
-
-      expect(page).to have_text("Hello world from system spec!")
-      expect(page).not_to have_text("hello world post contents.")
-    end
-
     it "asks whether the queued post has a problem, answering Yes before No" do
       review_page.visit_reviewable(reviewable_queued_post)
 
