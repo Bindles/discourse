@@ -59,7 +59,7 @@ describe "Recalculate Scores Form" do
       )
       expect(recalculate_scores_modal).to have_button("apply-section", disabled: true)
 
-      expect(Jobs::RecalculateScores.jobs.count).to eq(1)
+      try_until_success { expect(Jobs::RecalculateScores.jobs.count).to eq(1) }
     end
   end
 
