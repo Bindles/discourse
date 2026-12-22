@@ -56,7 +56,7 @@ class SystemBrowserLogger
           log[:stack].presence || log[:message]
         end
 
-      BrowserErrorStack.resolve(messages).each { |message| lines << message }
+      lines.concat(messages)
     end
 
     lines << "~~~~~ END JS LOGS ~~~~~"

@@ -157,7 +157,9 @@ describe "Thread tracking state | full page" do
         expect(page).to have_current_path(other_channel.relative_url)
         expect(chat_page).to have_finished_loading
 
-        Fabricate(:chat_message, thread: thread, use_service: true)
+        freeze_time(2.seconds.from_now) do
+          Fabricate(:chat_message, thread: thread, use_service: true)
+        end
         expect(sidebar_page).to have_unread_channel(channel)
       end
     end

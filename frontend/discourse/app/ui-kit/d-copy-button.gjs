@@ -1,10 +1,9 @@
 /* eslint-disable ember/no-classic-components */
 import Component from "@ember/component";
 import { action } from "@ember/object";
-import { cancel } from "@ember/runloop";
 import { tagName } from "@ember-decorators/component";
+import discourseDebounce from "discourse/lib/debounce";
 import { bind } from "discourse/lib/decorators";
-import discourseLater from "discourse/lib/later";
 import DButton from "discourse/ui-kit/d-button";
 
 @tagName("")
@@ -13,17 +12,10 @@ export default class DCopyButton extends Component {
   copyClass = "btn-primary";
   announcement = "";
 
-  #restoreTimer;
-
   init() {
     super.init(...arguments);
 
     this.copyTranslatedLabel = this.translatedLabel;
-  }
-
-  willDestroy() {
-    super.willDestroy(...arguments);
-    cancel(this.#restoreTimer);
   }
 
   @bind
@@ -56,8 +48,7 @@ export default class DCopyButton extends Component {
       this.set("copyTranslatedLabel", this.translatedLabelAfterCopy);
       this.set("announcement", this.translatedLabelAfterCopy);
 
-      cancel(this.#restoreTimer);
-      this.#restoreTimer = discourseLater(this._restoreButton, 3000);
+      discourseDebounce(this._restoreButton, 3000);
     } catch {}
   }
 

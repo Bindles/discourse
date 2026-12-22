@@ -36,7 +36,7 @@
     {
       "label": "deps/chromium",
       "type": "shell",
-      "command": "bundle exec mini_capybara_driver install chromium",
+      "command": "script/test-chromium --install",
       "dependsOn": "deps/bundle",
       "presentation": {
         "reveal": "always",

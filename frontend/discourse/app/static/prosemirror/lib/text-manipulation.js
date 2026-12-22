@@ -1,5 +1,4 @@
 // @ts-check
-import { destroy } from "@ember/destroyable";
 import { getOwner, setOwner } from "@ember/owner";
 import { trackedObject } from "@ember/reactive/collections";
 import { next } from "@ember/runloop";
@@ -47,8 +46,6 @@ function isPlainTextFragment(fragment, schema) {
 
 /** @implements {TextManipulation} */
 export default class ProsemirrorTextManipulation {
-  autocompletes = [];
-
   allowPreview = false;
 
   /** @type {import("prosemirror-model").Schema} */
@@ -140,19 +137,12 @@ export default class ProsemirrorTextManipulation {
   }
 
   autocomplete(options) {
-    if (options === "destroy") {
-      this.autocompletes.forEach((modifier) => destroy(modifier));
-      this.autocompletes = [];
-      return;
-    }
-    const modifier = dAutocomplete.setupAutocomplete(
+    return dAutocomplete.setupAutocomplete(
       getOwner(this),
       this.view.dom,
       this.autocompleteHandler,
       options
     );
-    this.autocompletes.push(modifier);
-    return modifier;
   }
 
   applySurroundSelection(head, tail, exampleKey) {

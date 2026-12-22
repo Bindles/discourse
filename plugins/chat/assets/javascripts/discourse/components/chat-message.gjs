@@ -10,6 +10,7 @@ import { cancel, schedule } from "@ember/runloop";
 import { service } from "@ember/service";
 import { modifier } from "ember-modifier";
 import EmojiPicker from "discourse/components/emoji-picker";
+import discourseDebounce from "discourse/lib/debounce";
 import { bind } from "discourse/lib/decorators";
 import getURL from "discourse/lib/get-url";
 import discourseLater from "discourse/lib/later";
@@ -288,9 +289,7 @@ export default class ChatMessage extends Component {
     }
 
     if (!this.secondaryActionsIsExpanded) {
-      // Give the scroller time to lift its mouse-event suppression.
-      cancel(this._onMouseEnterMessageDebouncedHandler);
-      this._onMouseEnterMessageDebouncedHandler = discourseLater(
+      this._onMouseEnterMessageDebouncedHandler = discourseDebounce(
         this,
         this._debouncedOnHoverMessage,
         250

@@ -5,8 +5,6 @@ RSpec.describe "Styleguide Smoke Test" do
 
   let(:styleguide) { PageObjects::Pages::Styleguide.new }
 
-  let(:sidebar) { PageObjects::Components::NavigationMenu::Sidebar.new }
-
   # keep this hash updated when adding, removing or renaming components
   sections = {
     "syntax" => [{ href: "/syntax/bem", title: "BEM" }],
@@ -133,45 +131,19 @@ RSpec.describe "Styleguide Smoke Test" do
     expect(styleguide).to have_no_color_selector
   end
 
-  def expect_no_render_errors_since(log_offset, section:)
-    errors =
-      $system_browser_logger
-        .logs
-        .drop(log_offset)
-        .filter_map do |log|
-          next if log[:level] != "error" || failed_demo_resource?(log)
+  # uses the sections hash to generate a test for each page and check if it renders correctly
+  context "when testing the available pages" do
+    before do
+      SiteSetting.styleguide_enabled = true
+      sign_in(admin)
+    end
 
-          log[:stack] || log[:message]
-        end
-    expect(errors).to be_empty, "#{section}: #{errors.join("\n")}"
-  end
+    sections.each do |section, items|
+      items.each do |item|
+        it "renders the #{section}: #{item[:title]} page correctly" do
+          visit "/styleguide/#{item[:href]}"
 
-  def failed_demo_resource?(log)
-    # Network failures from demo media aren't render exceptions.
-    log[:source] == "console-api" && log[:message].start_with?("Failed to load resource:")
-  end
-
-  # Sample direct section URLs and exercise the same section renderer through the sidebar
-  # for the remaining entries. Each tour stays within a single sidebar category.
-  sections.each do |section, items|
-    items.each_slice(5) do |items_in_tour|
-      titles = items_in_tour.pluck(:title).join(", ")
-      it "renders #{section} sections: #{titles}" do
-        items_in_tour.each_with_index do |item, index|
-          path = "/styleguide#{item[:href]}"
-          log_offset = $system_browser_logger.logs.size
-          if index.zero?
-            visit path
-          else
-            sidebar.click_link_in_section(
-              "styleguide-category-#{section}",
-              "styleguide-section-#{File.basename(item[:href])}",
-            )
-          end
-
-          expect(page).to have_current_path(path)
           expect(styleguide).to have_heading(item[:title])
-          expect_no_render_errors_since(log_offset, section: item[:href])
         end
       end
     end

@@ -84,8 +84,6 @@ lazy_support_files.each { |constant, file| Object.autoload(constant, file) }
 Dir[Rails.root.join("spec/requests/examples/*.rb")].each { |f| require f }
 
 if system_specs_requested
-  Rails.configuration.x.system_test_debug_client_settled =
-    RSpec.configuration.try(:system_test_debug_client_settled)
   require_relative "support/system/driver"
   system_support_files.each { |f| require f }
   Dir[Rails.root.join("spec/system/helpers/**/*.rb")].each { |f| require f }
@@ -323,16 +321,7 @@ RSpec.configure do |config|
           sessions.count { _1.instance_variable_get(:@touched) },
         )
       end
-      TestTelemetry.time(:teardown_reset) do
-        if $!.nil? && example.exception.nil? && $system_browser_logger &&
-             SystemDrivers.reuse_page?(example) && page.server
-          reset_url = "#{page.server.base_url}#{BlockRequestsMiddleware::RESET_PAGE_PATH}"
-          reused = page.driver.with_page_reuse(reset_url:) { Capybara.reset_session! }
-          TestTelemetry.value(:reused_page, reused)
-        else
-          Capybara.reset_session!
-        end
-      end
+      TestTelemetry.time(:teardown_reset) { Capybara.reset_session! }
     ensure
       MessageBus.backend_instance.reset! # Clears all existing backlog from memory backend
     end

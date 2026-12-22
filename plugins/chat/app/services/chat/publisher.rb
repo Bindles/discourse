@@ -49,7 +49,11 @@ module Chat
             type: "channel",
             channel_id: chat_channel.id,
             thread_id: chat_message.thread_id,
-            message: serialize_message_for_unread_tracking(chat_message),
+            message:
+              Chat::MessageSerializer.new(
+                chat_message,
+                { scope: anonymous_guardian, root: false },
+              ).as_json,
           },
           permissions(chat_channel),
         )
@@ -63,7 +67,11 @@ module Chat
             channel_id: chat_channel.id,
             thread_id: chat_message.thread_id,
             force_thread: chat_message.thread&.force,
-            message: serialize_message_for_unread_tracking(chat_message),
+            message:
+              Chat::MessageSerializer.new(
+                chat_message,
+                { scope: anonymous_guardian, root: false },
+              ).as_json,
           },
           permissions(chat_channel),
         )
@@ -495,14 +503,6 @@ module Chat
     end
 
     private
-
-    def self.serialize_message_for_unread_tracking(chat_message)
-      Chat::MessageSerializer
-        .new(chat_message, { scope: anonymous_guardian, root: false })
-        .as_json
-        .merge(created_at: chat_message.created_at.iso8601(3))
-    end
-    private_class_method :serialize_message_for_unread_tracking
 
     def self.permissions(channel)
       if channel.category_channel? && channel.read_restricted?

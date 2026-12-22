@@ -1,5 +1,4 @@
 // @ts-check
-import { destroy } from "@ember/destroyable";
 import { getOwner, setOwner } from "@ember/owner";
 import { trackedObject } from "@ember/reactive/collections";
 import { next, schedule } from "@ember/runloop";
@@ -60,12 +59,8 @@ function getHead(head, prev) {
 /** @implements {TextManipulation} */
 export default class TextareaTextManipulation {
   @service appEvents;
-
   @service siteSettings;
-
   @service capabilities;
-
-  autocompletes = [];
 
   allowPreview = true;
 
@@ -1012,19 +1007,12 @@ export default class TextareaTextManipulation {
   }
 
   autocomplete(options) {
-    if (options === "destroy") {
-      this.autocompletes.forEach((modifier) => destroy(modifier));
-      this.autocompletes = [];
-      return;
-    }
-    const modifier = dAutocomplete.setupAutocomplete(
+    return dAutocomplete.setupAutocomplete(
       getOwner(this),
       this.textarea,
       this.autocompleteHandler,
       options
     );
-    this.autocompletes.push(modifier);
-    return modifier;
   }
 }
 

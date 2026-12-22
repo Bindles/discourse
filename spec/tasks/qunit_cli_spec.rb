@@ -289,7 +289,7 @@ describe "bin/qunit" do
         )
 
       expect(status.exitstatus).to eq(1)
-      expect(err).to include("Run `mini_capybara_driver install chromium`")
+      expect(err).to include("Run `script/test-chromium --install`")
     end
   end
 end

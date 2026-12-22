@@ -101,7 +101,7 @@ export function buildConfig({ devMode } = {}) {
         : undefined),
     },
     output: {
-      minify: isProduction || process.env.DISCOURSE_CI_MINIFY === "1",
+      minify: isProduction,
       dir: "dist",
       sourcemap: true,
       cleanDir: !devMode,

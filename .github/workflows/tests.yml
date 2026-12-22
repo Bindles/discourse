@@ -71,7 +71,6 @@ jobs:
       DISCOURSE_TURBO_RSPEC_RETRY_AND_LOG_FLAKY_TESTS: ${{ (matrix.build_type == 'system' || matrix.build_type == 'backend') && '1' }}
       DBUS_SESSION_BUS_ADDRESS: "unix:path=/dev/null"
       EMBER_ENV: development
-      DISCOURSE_CI_MINIFY: ${{ matrix.build_type == 'system' && '1' || '' }}
       DISCOURSE_TEST_TELEMETRY: ${{ matrix.build_type == 'system' && '1' || '' }}
       LOAD_PLUGINS: ${{ (matrix.target == 'core' || matrix.core_shard || matrix.target == 'themes') && '0' || '1' }}
       QUNIT_REUSE_BUILD: 1
@@ -212,6 +211,9 @@ jobs:
           echo "$minio_ip minio.local discoursetest.minio.local" | sudo tee -a /etc/hosts
           curl --fail --retry 10 --retry-connrefused --retry-delay 1 http://minio.local:9000/minio/health/ready
 
+      - name: Link fonts before parallel Rails boots
+        run: ln -sfn "$(bundle exec ruby -rdiscourse_fonts -e 'print DiscourseFonts.path_for_fonts')" public/fonts
+
       - parallel:
           - name: Prepare test databases
             env:
@@ -239,7 +241,7 @@ jobs:
 
           - name: Prepare Chromium
             if: matrix.build_type != 'backend'
-            run: bundle exec mini_capybara_driver install chromium --headless-shell
+            run: script/test-chromium --install --headless-shell
 
           - name: Check SKIP_DB_AND_REDIS bootability
             if: matrix.build_type == 'backend'

@@ -11,7 +11,6 @@ import { modifier as modifierFn } from "ember-modifier";
 import htmlClass from "discourse/helpers/html-class";
 import { waitForAnimationEnd } from "discourse/lib/animation-utils";
 import { lock, unlock } from "discourse/lib/body-scroll-lock";
-import { isTesting } from "discourse/lib/environment";
 import {
   dampenedOverdrag,
   getMaxAnimationTimeMs,
@@ -246,7 +245,7 @@ export default class DModal extends Component<DModalSignature> {
     this.animating = true;
 
     this.#modalContainer.classList.add("is-entering");
-    await this.#animationEnd(this.#modalContainer);
+    await waitForAnimationEnd(this.#modalContainer);
     this.#modalContainer.classList.remove("is-entering");
 
     this.animating = false;
@@ -353,7 +352,7 @@ export default class DModal extends Component<DModalSignature> {
           backdrop.classList.add("is-exiting");
         }
 
-        await this.#animationEnd(this.#modalContainer);
+        await waitForAnimationEnd(this.#modalContainer);
       }
     } finally {
       this.animating = false;
@@ -483,15 +482,10 @@ export default class DModal extends Component<DModalSignature> {
 
     await waitForPromise(
       Promise.all([
-        this.#animationEnd(this.#modalContainer),
-        this.#animationEnd(backdrop),
+        waitForAnimationEnd(this.#modalContainer),
+        waitForAnimationEnd(backdrop),
       ])
     );
-  }
-
-  /** Tests skip the wait, as `animateClosing` does, so no modal costs a test its animation. */
-  #animationEnd(element: Element): Promise<unknown> {
-    return isTesting() ? Promise.resolve() : waitForAnimationEnd(element);
   }
 
   <template>

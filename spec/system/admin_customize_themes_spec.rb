@@ -336,13 +336,15 @@ describe "Admin Customize Themes" do
         expect(theme_page).to have_theme_site_setting(setting_name)
       end
       theme_page.toggle_theme_site_setting("enable_welcome_banner")
-      expect(theme_page).to have_overridden_theme_site_setting("enable_welcome_banner")
       expect(page).to have_content(
         I18n.t("admin_js.admin.customize.theme.theme_site_setting_saved"),
       )
       expect(
         ThemeSiteSetting.exists?(theme: theme, name: "enable_welcome_banner", value: "f"),
       ).to be_truthy
+
+      theme_page.visit(theme.id)
+      expect(theme_page).to have_overridden_theme_site_setting("enable_welcome_banner")
     end
 
     it "allows resetting themeable site setting values back to site setting default" do

@@ -8,7 +8,7 @@ id: system-specs
 
 Rails system specs are used to simulate the actions of a real user using the app in a browser. The tests run locally and in CI out of the box. Capybara is the test framework used on top of `rspec` to interact with the web browser through [Discourse's Capybara driver](https://github.com/discourse/mini_capybara_driver).
 
-We currently only support running system specs in Chrome. Run `bundle install` and `pnpm i`, then install Chrome for Testing with `bundle exec mini_capybara_driver install --with-deps chromium`.
+We currently only support running system specs in Chrome. Run `bundle install` and `pnpm i`, then install Chrome for Testing with `script/test-chromium --install --with-deps`.
 
 Since the Discourse app is an Ember Single Page Application, there are some unique constraints and challenges to writing system specs. It's important to keep in mind that you should always be observing for changes in the DOM in your tests, not manually waiting for things to happen or adding artificial sleep time. Also, the JavaScript build is separate from the Rails server, which means you must be running the frontend bundler when writing system specs.
 

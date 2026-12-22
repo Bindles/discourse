@@ -130,7 +130,7 @@ export default class UppyUpload {
         `upload-mixin:${this.config.id}:cancel-upload`,
         this.cancelSingleUpload
       );
-      this.uppyWrapper.uppyInstance.destroy();
+      this.uppyWrapper.uppyInstance.close?.();
     }
   }
 
