@@ -7,7 +7,7 @@ require "mini_capybara_driver"
 require "mini_capybara_driver/chromium_installation"
 
 if ENV["GITHUB_ACTIONS"] == "true" && MiniCapybaraDriver.chromium_headless_mode == :shell
-  ARGV << "--headless-shell" unless ARGV.include?("--headless-shell")
+  ARGV << "--headless-shell"
 end
 
 if ARGV.delete("--install")
