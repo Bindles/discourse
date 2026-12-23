@@ -3,6 +3,7 @@
 require "capybara"
 
 require "mini_capybara_driver"
+require "mini_capybara_driver/chromium_installation"
 
 require_relative "capybara_patches"
 
@@ -66,6 +67,7 @@ module SystemDrivers
       mobile_user_agent: (MOBILE_USER_AGENT if mobile),
       color_scheme: example.metadata[:color_scheme],
       headless: headless_shell ? :shell : headless?,
+      executable: MiniCapybaraDriver::ChromiumInstallation.new(headless_shell:).path,
       settle_script: "(timeout) => window.clientSettled?.(timeout)",
       document_ready_script:
         "!document.querySelector('discourse-assets') || !!document.querySelector('#main.ember-application')",
@@ -75,6 +77,10 @@ module SystemDrivers
       download_root: Downloads::FOLDER,
       track_network: (true if ENV["TAKE_SCREENSHOTS"] == "1"),
     }.compact
+  rescue MiniCapybaraDriver::ChromiumInstallation::Error => e
+    message =
+      e.message.sub("mini_capybara_driver install chromium", "script/test-chromium --install")
+    raise e, message, cause: e.cause
   end
   private_class_method :browser_options
 
